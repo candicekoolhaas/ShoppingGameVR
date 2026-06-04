@@ -1,0 +1,6 @@
+{
+  "instruction": "testing 123",
+  "n_practice_trials": 2,
+  "n_main_trials": 3,
+  "startpoint_period": 0.5
+}
