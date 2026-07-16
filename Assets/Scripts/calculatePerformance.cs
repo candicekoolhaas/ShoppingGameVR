@@ -13,9 +13,12 @@ public class calculatePerformance : MonoBehaviour
     private StreamWriter writePerformance;
     private List<string> shoppingList;
     public GameObject[] grabbableObjects;
+    // 6.10.26 2AFC logic
+    private List<string> selectableObjects;
     public readLists loader;
 
     // Initializing some more variables here
+    private List<string> pickedThisTrial;
     private List<string> collectedThisTrial;
     private int trialNumber;
     public GameObject newTrialUI;
@@ -38,16 +41,22 @@ public class calculatePerformance : MonoBehaviour
     private Vector3 cherryPosition;
     private Vector3 cornPosition;
     private Vector3 carrotPosition;
+    private Vector3 peasPosition;
+    private Vector3 pumpkinPosition;
+    private Vector3 cakePosition;
+    private Vector3 icecreamPosition;
 
     // for freezing Y position
     private float playerPositionY;
-   
+
 
 
     // 5.29.26 for 2AFC logic
     public GameObject[] pairA;
     public GameObject[] pairB;
     public GameObject[] pairC;
+    public GameObject[] pairD;
+    public GameObject[] pairE;
 
     // Below creates a dictionary which will allow us to collect data on events and what objects were involved
     private Dictionary<GameObject, string> objectEventDict = new Dictionary<GameObject, string>();
@@ -61,6 +70,10 @@ public class calculatePerformance : MonoBehaviour
         cherryPosition = GameObject.Find("Cherry").transform.position;
         cornPosition = GameObject.Find("Corn").transform.position;
         carrotPosition = GameObject.Find("Carrot").transform.position;
+        peasPosition = GameObject.Find("Peas").transform.position;
+        pumpkinPosition = GameObject.Find("Pumpkin").transform.position;
+        cakePosition = GameObject.Find("Cake").transform.position;
+        icecreamPosition = GameObject.Find("Icecream").transform.position;
 
         // 6.3.26 attempt to freeze up/down position
         playerPositionY = GameObject.Find("Player").transform.position.y;
@@ -83,8 +96,17 @@ public class calculatePerformance : MonoBehaviour
         subjectID = Guid.NewGuid().ToString();
         // Initialize list that stores what items were picked up
         collectedThisTrial = new List<string>();
+        pickedThisTrial = new List<string>();
         // Begin with trial 1
         trialNumber = 1;
+
+        // 6.10.26 2AFC logic
+        selectableObjects = new List<string>();
+
+        foreach (GameObject obj in grabbableObjects)
+        {
+            selectableObjects.Add(obj.name);
+        }
 
         // Below begins process for making the list appear
         // First initialize the input device that will trigger the list
@@ -124,12 +146,14 @@ public class calculatePerformance : MonoBehaviour
 
 
         // Write the column names to the CSV file
-        string header = "EpochTime,UTCTime,Trial,ObjectName,Result, Duration";
+        // 6.24.26 attempting to clean csv
+        //old string header = "EpochTime,UTCTime,Trial,ObjectName,Result, Duration";
+        string header = "EpochTime,UTCTime,Trial,Event,ObjectName,Result,Duration";
         writePerformance.WriteLine(header);
 
-// Start the data collection immediately when the scene starts
-collectPerformance = true;
-}
+        // Start the data collection immediately when the scene starts
+        collectPerformance = true;
+    }
     // Continue the process for making the list appear
     // Update checks if instructions are true or false at every frame
     void Update()
@@ -137,6 +161,21 @@ collectPerformance = true;
         // below is to check for bug
         //Debug.Log("Writer still alive? " + (writePerformance != null));
         //EnsureWriterInitialized();
+
+        makeGray();
+        makeWhite();
+
+        // 6.21.26 2AFC "gray out"
+        if (collectedThisTrial.Count == 0 && pickedThisTrial.Count == 0)
+        {
+            foreach (GameObject obj in grabbableObjects)
+
+                {
+                    var objRenderer = obj.GetComponent<Renderer>();
+                    objRenderer.material.SetColor("_BaseColor", Color.white);
+                
+                }
+        }
 
         // 6.3.26 attempt to freeze up/down position
         FreezePlayerYPosition();
@@ -182,28 +221,102 @@ collectPerformance = true;
         string cleanName = obj.name.Replace("(Clone)", "");
         string result;
 
-        if (shoppingList.Contains(cleanName))
-        {
-            result = "Correct";
-            // play correctSound at the player's position at full volume
-            AudioSource.PlayClipAtPoint(correctSound, Camera.main.transform.position, 1.0f);
+        // 6.10.26 2AFC logic
+        // FIRST if selectableObjects.Contains(cleanName) then do the following:
+        if (selectableObjects.Contains(cleanName)) {
+            if (shoppingList.Contains(cleanName) && !collectedThisTrial.Contains(cleanName))
+            {
+                result = "Correct";
+                // play correctSound at the player's position at full volume
+                AudioSource.PlayClipAtPoint(correctSound, Camera.main.transform.position, 1.0f);
 
-            // Add to collected set
-            collectedThisTrial.Add(cleanName);
-            // update list so that it strikes-through
-            UpdateListDisplay();
+                // Add to collected set
+                collectedThisTrial.Add(cleanName);
+                // update list so that it strikes-through
+                UpdateListDisplay();
+                // 6.10.26 2AFC logic
+                selectableObjects.Remove(cleanName); //and it has to remove its pair
 
+
+            }
+            else
+            {
+                result = "Incorrect";
+                AudioSource.PlayClipAtPoint(incorrectSound, Camera.main.transform.position, 1.0f);
+                // 6.10.26 2AFC logic
+                pickedThisTrial.Add(cleanName);
+                selectableObjects.Remove(cleanName); //and it has to remove its pair
+            }
+
+            // else (if selectableObjects does NOT contain cleanName) then record the item grabbed as below, but otherwise do not do anything
+        } else {
+            result = "pickedUnselectable";
         }
-        else
+
+        //6.13.26 2AFC logic
+        // if object in pair is the object grabbed, make it and its pair unselectable
+        foreach (GameObject objp in pairA)
         {
-            result = "Incorrect";
-            AudioSource.PlayClipAtPoint(incorrectSound, Camera.main.transform.position, 1.0f);
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairA)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairB)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairB)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairC)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairC)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairD)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairD)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairE)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairE)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
         }
 
         // Below is writing the time an item was grabbed, the trial number, the item, and correct/incorrect
         string dataLine = ((int)(Time.time * 1000)).ToString();
         dataLine += "," + DateTime.UtcNow.ToString("o");
+        // 6.24.26 attempting to clean script
+        // old dataLine += "," + trialNumber;
         dataLine += "," + trialNumber;
+        dataLine += "," + "pickup";
         dataLine += "," + cleanName + "," + result;
         // Below added as a safeguard against crash...
         if (writePerformance != null)
@@ -215,7 +328,7 @@ collectPerformance = true;
         CheckTrialComplete();
     }
 
-void CheckTrialComplete()
+    void CheckTrialComplete()
     {
         // Are ALL shopping list items collected?
         bool allCollected = true;
@@ -239,6 +352,12 @@ void CheckTrialComplete()
     {
         Debug.Log("Trial complete!");
 
+        // make items gray
+        foreach (GameObject obj in grabbableObjects)
+        {
+            var objRenderer = obj.GetComponent<Renderer>();
+            objRenderer.material.SetColor("_BaseColor", Color.gray);
+        }
         // Show trial-complete UI
         if (newTrialUI != null)
         {
@@ -247,13 +366,20 @@ void CheckTrialComplete()
         // end experiment after 4th trial 
         if (trialNumber == 4)
         {
-           EndExp();
+            EndExp();
         }
     }
 
     void EndExp()
     {
         Debug.Log("Experiment complete!");
+
+        // make items gray
+        foreach (GameObject obj in grabbableObjects)
+        {
+            var objRenderer = obj.GetComponent<Renderer>();
+            objRenderer.material.SetColor("_BaseColor", Color.gray);
+        }
 
         // Show end-experiment UI
         if (endExpUI != null)
@@ -267,6 +393,12 @@ void CheckTrialComplete()
     // It also logs the time that the treigger was pressed and released
     void OnTriggerPressed()
     {
+        // 7.14.26 fixing list/select bug
+        foreach (GameObject obj in grabbableObjects)
+        {
+            obj.SetActive(false);
+        }
+
         triggerPressStartTime = Time.time;
 
         if (leftHandModel != null)
@@ -278,7 +410,21 @@ void CheckTrialComplete()
 
     void OnTriggerReleased()
     {
+
+        // 7.14.26 fixing list/select bug
+        foreach (GameObject obj in grabbableObjects)
+        {
+            obj.SetActive(true);
+        }
         float duration = Time.time - triggerPressStartTime;
+
+        // 6.10.26 2AFC logic
+        selectableObjects = new List<string>();
+
+        foreach (GameObject obj in grabbableObjects)
+        {
+            selectableObjects.Add(obj.name);
+        }
 
         // below is to check for bug
         Debug.Log("Instance ID: " + GetInstanceID());
@@ -293,7 +439,9 @@ void CheckTrialComplete()
         string dataLine = ((int)(Time.time * 1000)).ToString();
         dataLine += "," + DateTime.UtcNow.ToString("o");
         dataLine += "," + trialNumber;
-        dataLine += ",ListViewed," + duration;
+        // 6.24.26 attempt to clean script
+        // old dataLine += ",ListViewed," + duration;
+        dataLine += ",ListViewed," + "," + "," + duration;
         // below is to try to fix NullReferenceException error
         if (writePerformance != null)
         {
@@ -314,10 +462,11 @@ void CheckTrialComplete()
 
         // Reset collected items
         collectedThisTrial.Clear();
+        pickedThisTrial.Clear();
 
         UpdateListDisplay();
         // 5.22 edit: call function to reset item locations
-         RestockShelves();
+        RestockShelves();
 
         // Hide trial-complete UI
         if (newTrialUI != null)
@@ -330,6 +479,9 @@ void CheckTrialComplete()
         {
             endExpUI.SetActive(false);
         }
+
+        // make items white
+        makeWhite();
 
         Debug.Log("Starting trial " + trialNumber);
     }
@@ -376,12 +528,16 @@ void CheckTrialComplete()
     // 5.22 edit: reset item location function
     void RestockShelves()
     {
-    GameObject.Find("Apple").transform.position = applePosition;
-    GameObject.Find("Berry").transform.position = berryPosition;
-    GameObject.Find("Banana").transform.position = bananaPosition;
-    GameObject.Find("Cherry").transform.position = cherryPosition;
-    GameObject.Find("Corn").transform.position = cornPosition;
-    GameObject.Find("Carrot").transform.position = carrotPosition;
+        GameObject.Find("Apple").transform.position = applePosition;
+        GameObject.Find("Berry").transform.position = berryPosition;
+        GameObject.Find("Banana").transform.position = bananaPosition;
+        GameObject.Find("Cherry").transform.position = cherryPosition;
+        GameObject.Find("Corn").transform.position = cornPosition;
+        GameObject.Find("Carrot").transform.position = carrotPosition;
+        GameObject.Find("Peas").transform.position = peasPosition;
+        GameObject.Find("Pumpkin").transform.position = pumpkinPosition;
+        GameObject.Find("Cake").transform.position = cakePosition;
+        GameObject.Find("Icecream").transform.position = icecreamPosition;
     }
     // Below was a function for debugging
     void EnsureWriterInitialized()
@@ -403,17 +559,45 @@ void CheckTrialComplete()
 
     void ifItemsFell()
     {
-        
+
         // below for checking if items fell
         foreach (GameObject obj in grabbableObjects)
         {
             //Debug.Log("grabbaleObjects position" + obj.transform.position.y);
             if (obj.transform.localPosition.y < 0)
-              {
-            RestockShelves();
-         }
-         }
+            {
+                RestockShelves();
+            }
+        }
     }
+
+    void makeGray()
+    // 6.27.26 if startNewTrial screen is inactive:
+    // 7.10.26 removing collectedThisTrial.Count != 0
+    {
+        if (newTrialUI.activeInHierarchy == false && endExpUI.activeInHierarchy == false)
+        {
+            foreach (GameObject obj in grabbableObjects)
+                if (!selectableObjects.Contains(obj.name))
+                {
+                    var objRenderer = obj.GetComponent<Renderer>();
+                    objRenderer.material.SetColor("_BaseColor", Color.gray);
+                }
+        }
+    }
+
+
+    void makeWhite()
+    {
+        if (newTrialUI.activeInHierarchy == false && endExpUI.activeInHierarchy == false) { 
+            foreach (GameObject obj in grabbableObjects)
+                if (selectableObjects.Contains(obj.name))
+                {
+                    var objRenderer = obj.GetComponent<Renderer>();
+                    objRenderer.material.SetColor("_BaseColor", Color.white);
+                }
+    }
+}
 
     // 6.3.26 attempt to freeze up/down position
     void FreezePlayerYPosition()
@@ -432,7 +616,9 @@ void CheckTrialComplete()
     {
         pairA[UnityEngine.Random.Range(0, pairA.Length)].name,
         pairB[UnityEngine.Random.Range(0, pairB.Length)].name,
-        pairC[UnityEngine.Random.Range(0, pairC.Length)].name
+        pairC[UnityEngine.Random.Range(0, pairC.Length)].name,
+        pairD[UnityEngine.Random.Range(0, pairD.Length)].name,
+        pairE[UnityEngine.Random.Range(0, pairE.Length)].name
     };
     }
 
