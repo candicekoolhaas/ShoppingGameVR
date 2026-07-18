@@ -883,7 +883,7 @@ GameObject:
   - component: {fileID: 135840204}
   - component: {fileID: 135840203}
   - component: {fileID: 135840202}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Cake
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -920,7 +920,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -1775,7 +1775,7 @@ GameObject:
   - component: {fileID: 257375834}
   - component: {fileID: 257375833}
   - component: {fileID: 257375832}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Carrot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1812,7 +1812,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -2462,7 +2462,7 @@ GameObject:
   - component: {fileID: 351405767}
   - component: {fileID: 351405766}
   - component: {fileID: 351405765}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Berry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2499,7 +2499,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -2729,7 +2729,7 @@ GameObject:
   - component: {fileID: 367922925}
   - component: {fileID: 367922924}
   - component: {fileID: 367922923}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Apple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2766,7 +2766,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -4072,6 +4072,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7462879561657043759, guid: ad818c36731146e994540a1896ad8f24, type: 3}
       propertyPath: m_Handedness
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462879561657043759, guid: ad818c36731146e994540a1896ad8f24, type: 3}
+      propertyPath: m_UseForceGrab
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462879561657043759, guid: ad818c36731146e994540a1896ad8f24, type: 3}
+      propertyPath: m_HitDetectionType
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462879561657043759, guid: ad818c36731146e994540a1896ad8f24, type: 3}
+      propertyPath: m_RaycastMask.m_Bits
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7462879561657043759, guid: ad818c36731146e994540a1896ad8f24, type: 3}
+      propertyPath: m_InteractionLayers.m_Bits
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7462879561657043759, guid: ad818c36731146e994540a1896ad8f24, type: 3}
@@ -5737,7 +5753,7 @@ GameObject:
   - component: {fileID: 900911465}
   - component: {fileID: 900911464}
   - component: {fileID: 900911463}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Pumpkin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5774,7 +5790,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -8407,7 +8423,7 @@ GameObject:
   - component: {fileID: 1528488560}
   - component: {fileID: 1528488559}
   - component: {fileID: 1528488558}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Icecream
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -8444,7 +8460,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -9037,7 +9053,7 @@ GameObject:
   - component: {fileID: 1604456668}
   - component: {fileID: 1604456667}
   - component: {fileID: 1604456666}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Cherry
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9074,7 +9090,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -9517,7 +9533,7 @@ GameObject:
   - component: {fileID: 1693447320}
   - component: {fileID: 1693447319}
   - component: {fileID: 1693447318}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Peas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9554,7 +9570,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -10260,7 +10276,7 @@ GameObject:
   - component: {fileID: 1764335332}
   - component: {fileID: 1764335331}
   - component: {fileID: 1764335330}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Banana
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -10297,7 +10313,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
@@ -11449,7 +11465,7 @@ GameObject:
   - component: {fileID: 1953745381}
   - component: {fileID: 1953745380}
   - component: {fileID: 1953745379}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Corn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -11486,7 +11502,7 @@ MonoBehaviour:
   m_InteractionManager: {fileID: 0}
   m_Colliders: []
   m_InteractionLayers:
-    m_Bits: 1
+    m_Bits: 2
   m_DistanceCalculationMode: 1
   m_SelectMode: 0
   m_FocusMode: 1
