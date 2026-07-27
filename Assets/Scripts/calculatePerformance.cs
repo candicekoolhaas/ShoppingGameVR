@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.XR;
 
 public class calculatePerformance : MonoBehaviour
@@ -45,6 +46,12 @@ public class calculatePerformance : MonoBehaviour
     private Vector3 pumpkinPosition;
     private Vector3 cakePosition;
     private Vector3 icecreamPosition;
+    private Vector3 candyPosition;
+    private Vector3 lollipopPosition;
+    private Vector3 cerealPosition;
+    private Vector3 eggsPosition;
+    private Vector3 crackersPosition;
+    private Vector3 pretzelPosition;
 
     // for freezing Y position
     private float playerPositionY;
@@ -57,6 +64,9 @@ public class calculatePerformance : MonoBehaviour
     public GameObject[] pairC;
     public GameObject[] pairD;
     public GameObject[] pairE;
+    public GameObject[] pairF;
+    public GameObject[] pairG;
+    public GameObject[] pairH;
 
     // Below creates a dictionary which will allow us to collect data on events and what objects were involved
     private Dictionary<GameObject, string> objectEventDict = new Dictionary<GameObject, string>();
@@ -74,6 +84,12 @@ public class calculatePerformance : MonoBehaviour
         pumpkinPosition = GameObject.Find("Pumpkin").transform.position;
         cakePosition = GameObject.Find("Cake").transform.position;
         icecreamPosition = GameObject.Find("Icecream").transform.position;
+        candyPosition = GameObject.Find("Candy").transform.position;
+        lollipopPosition = GameObject.Find("Lollipop").transform.position;
+        crackersPosition = GameObject.Find("Crackers").transform.position;
+        cerealPosition = GameObject.Find("Cereal").transform.position;
+        eggsPosition = GameObject.Find("Eggs").transform.position;
+        pretzelPosition = GameObject.Find("Pretzel").transform.position;
 
         // 6.3.26 attempt to freeze up/down position
         playerPositionY = GameObject.Find("Player").transform.position.y;
@@ -241,6 +257,8 @@ public class calculatePerformance : MonoBehaviour
             }
             else
             {
+                // 7.22.26 testing snapping item back to shelf if its wrong
+                if (cleanName == "Apple") { GameObject.Find("Apple").transform.position = applePosition; }
                 result = "Incorrect";
                 AudioSource.PlayClipAtPoint(incorrectSound, Camera.main.transform.position, 1.0f);
                 // 6.10.26 2AFC logic
@@ -304,6 +322,39 @@ public class calculatePerformance : MonoBehaviour
             if (objp.name == cleanName)
             {
                 foreach (GameObject pairObj in pairE)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairF)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairF)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairG)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairG)
+                {
+                    selectableObjects.Remove(pairObj.name);
+                }
+            }
+        }
+
+        foreach (GameObject objp in pairH)
+        {
+            if (objp.name == cleanName)
+            {
+                foreach (GameObject pairObj in pairH)
                 {
                     selectableObjects.Remove(pairObj.name);
                 }
@@ -519,6 +570,7 @@ public class calculatePerformance : MonoBehaviour
             else
             {
                 display += "- " + item + "\n";
+
             }
         }
 
@@ -538,6 +590,12 @@ public class calculatePerformance : MonoBehaviour
         GameObject.Find("Pumpkin").transform.position = pumpkinPosition;
         GameObject.Find("Cake").transform.position = cakePosition;
         GameObject.Find("Icecream").transform.position = icecreamPosition;
+        GameObject.Find("Candy").transform.position = candyPosition;
+        GameObject.Find("Lollipop").transform.position = lollipopPosition;
+        GameObject.Find("Cereal").transform.position = cerealPosition;
+        GameObject.Find("Crackers").transform.position = crackersPosition;
+        GameObject.Find("Pretzel").transform.position = pretzelPosition;
+        GameObject.Find("Eggs").transform.position = eggsPosition;
     }
     // Below was a function for debugging
     void EnsureWriterInitialized()
@@ -618,7 +676,10 @@ public class calculatePerformance : MonoBehaviour
         pairB[UnityEngine.Random.Range(0, pairB.Length)].name,
         pairC[UnityEngine.Random.Range(0, pairC.Length)].name,
         pairD[UnityEngine.Random.Range(0, pairD.Length)].name,
-        pairE[UnityEngine.Random.Range(0, pairE.Length)].name
+        pairE[UnityEngine.Random.Range(0, pairE.Length)].name,
+        pairF[UnityEngine.Random.Range(0, pairF.Length)].name,
+        pairG[UnityEngine.Random.Range(0, pairG.Length)].name,
+        pairH[UnityEngine.Random.Range(0, pairH.Length)].name
     };
     }
 
