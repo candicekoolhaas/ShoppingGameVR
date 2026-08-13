@@ -5,7 +5,9 @@ using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.UIElements;
 using UnityEngine.XR;
+using Image = UnityEngine.UI.Image;
 
 public class calculatePerformance : MonoBehaviour
 {
@@ -67,6 +69,34 @@ public class calculatePerformance : MonoBehaviour
     public GameObject[] pairF;
     public GameObject[] pairG;
     public GameObject[] pairH;
+
+
+    // 7.31.26 trying to make list items show as images
+    public Image Image1;
+    public Image Image2;
+    public Image Image3;
+    public Image Image4;
+    public Image Image5;
+    public Image Image6;
+    public Image Image7;
+    public Image Image8;
+
+    public Sprite appleSprite;
+    public Sprite cherrySprite;
+    public Sprite berrySprite;
+    public Sprite bananaSprite;
+    public Sprite cornSprite;
+    public Sprite carrotSprite;
+    public Sprite peasSprite;
+    public Sprite pumpkinSprite;
+    public Sprite icecreamSprite;
+    public Sprite cakeSprite;
+    public Sprite lollipopSprite;
+    public Sprite candySprite;
+    public Sprite cerealSprite;
+    public Sprite pretzelSprite;
+    public Sprite eggsSprite;
+    public Sprite crackersSprite;
 
     // Below creates a dictionary which will allow us to collect data on events and what objects were involved
     private Dictionary<GameObject, string> objectEventDict = new Dictionary<GameObject, string>();
@@ -536,6 +566,8 @@ public class calculatePerformance : MonoBehaviour
 
         Debug.Log("Starting trial " + trialNumber);
     }
+
+  
     // Below writes the shopping list onto the list object
     void UpdateListDisplay()
     {
@@ -575,7 +607,39 @@ public class calculatePerformance : MonoBehaviour
         }
 
         listText.text = display;
+
+        // 8.1.26 make list image appears
+        listImages();
     }
+
+    // 7.31.26 not working
+    void listImages()
+    {
+        if (shoppingList.Contains("Eggs")) { Image8.sprite = eggsSprite; } else { Image8.sprite = crackersSprite; }
+        if (shoppingList.Contains("Apple")) { Image1.sprite = appleSprite; } else { Image1.sprite = cherrySprite; }
+        if (shoppingList.Contains("Berry")) { Image2.sprite = berrySprite; } else { Image2.sprite = bananaSprite; }
+        if (shoppingList.Contains("Corn")) { Image3.sprite = cornSprite; } else { Image3.sprite = carrotSprite; }
+        if (shoppingList.Contains("Peas")) { Image4.sprite = peasSprite; } else { Image4.sprite = pumpkinSprite; }
+        if (shoppingList.Contains("Icecream")) { Image5.sprite = icecreamSprite; } else { Image5.sprite = cakeSprite; }
+        if (shoppingList.Contains("Lollipop")) { Image6.sprite = lollipopSprite; } else { Image6.sprite = candySprite; }
+        if (shoppingList.Contains("Cereal")) { Image7.sprite = cerealSprite; } else { Image7.sprite = pretzelSprite; }
+        // if (item == "Apple") { Image1.sprite = appleSprite; } else { Image1.sprite = cherrySprite;  }
+        //   if (item == "Berry") { Image2.sprite = berrySprite; } else { Image2.sprite = bananaSprite; }
+        // if (item == "Corn") { Image3.sprite = cornSprite; } else { Image3.sprite = carrotSprite; }
+        //if (item == "Peas") { Image4.sprite = peasSprite; } else { Image4.sprite = pumpkinSprite; }
+        //if (item == "Icecream") { Image5.sprite = icecreamSprite; } else { Image5.sprite = cakeSprite; }
+        //if (item == "Lollipop") { Image6.sprite = lollipopSprite; } else { Image6.sprite = candySprite; }
+        //if (item == "Cereal") { Image7.sprite = cerealSprite; } else { Image7.sprite = pretzelSprite; }
+        //if (item == "Eggs") { Image8.sprite = eggsSprite; } else { Image8.sprite = crackersSprite; }
+
+
+    }
+    // 7.30.26 make list appear as images
+    // foreach (string item in shoppingList)
+    // take that string name and find the sprite with that same name in Sprites_SG folder
+    // { if (item == "Apple") { Image1.sourceImage = AppleSprite; } else { Image1.sourceImage = CherrySprite; } }
+    // { if (item == "Berry") { Image2.sourceImage = BerrySprite; } else { Image2.sourceImage = BananaSprite; } }
+    // and that sprite will be the Source Image in each Image in draftListCanvas
 
     // 5.22 edit: reset item location function
     void RestockShelves()
