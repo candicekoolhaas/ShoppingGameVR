@@ -211,16 +211,19 @@ public class calculatePerformance : MonoBehaviour
         makeGray();
         makeWhite();
 
+        // 8.14.26 gray out list
+        grayOutList();
+
         // 6.21.26 2AFC "gray out"
         if (collectedThisTrial.Count == 0 && pickedThisTrial.Count == 0)
         {
             foreach (GameObject obj in grabbableObjects)
 
-                {
-                    var objRenderer = obj.GetComponent<Renderer>();
-                    objRenderer.material.SetColor("_BaseColor", Color.white);
-                
-                }
+            {
+                var objRenderer = obj.GetComponent<Renderer>();
+                objRenderer.material.SetColor("_BaseColor", Color.white);
+
+            }
         }
 
         // 6.3.26 attempt to freeze up/down position
@@ -564,10 +567,13 @@ public class calculatePerformance : MonoBehaviour
         // make items white
         makeWhite();
 
+        // make images white
+        resetList();
+
         Debug.Log("Starting trial " + trialNumber);
     }
 
-  
+
     // Below writes the shopping list onto the list object
     void UpdateListDisplay()
     {
@@ -612,7 +618,7 @@ public class calculatePerformance : MonoBehaviour
         listImages();
     }
 
-    // 7.31.26 not working
+
     void listImages()
     {
         if (shoppingList.Contains("Eggs")) { Image8.sprite = eggsSprite; } else { Image8.sprite = crackersSprite; }
@@ -624,7 +630,7 @@ public class calculatePerformance : MonoBehaviour
         if (shoppingList.Contains("Lollipop")) { Image6.sprite = lollipopSprite; } else { Image6.sprite = candySprite; }
         if (shoppingList.Contains("Cereal")) { Image7.sprite = cerealSprite; } else { Image7.sprite = pretzelSprite; }
         // if (item == "Apple") { Image1.sprite = appleSprite; } else { Image1.sprite = cherrySprite;  }
-        //   if (item == "Berry") { Image2.sprite = berrySprite; } else { Image2.sprite = bananaSprite; }
+        // if (item == "Berry") { Image2.sprite = berrySprite; } else { Image2.sprite = bananaSprite; }
         // if (item == "Corn") { Image3.sprite = cornSprite; } else { Image3.sprite = carrotSprite; }
         //if (item == "Peas") { Image4.sprite = peasSprite; } else { Image4.sprite = pumpkinSprite; }
         //if (item == "Icecream") { Image5.sprite = icecreamSprite; } else { Image5.sprite = cakeSprite; }
@@ -634,12 +640,41 @@ public class calculatePerformance : MonoBehaviour
 
 
     }
-    // 7.30.26 make list appear as images
-    // foreach (string item in shoppingList)
-    // take that string name and find the sprite with that same name in Sprites_SG folder
-    // { if (item == "Apple") { Image1.sourceImage = AppleSprite; } else { Image1.sourceImage = CherrySprite; } }
-    // { if (item == "Berry") { Image2.sourceImage = BerrySprite; } else { Image2.sourceImage = BananaSprite; } }
-    // and that sprite will be the Source Image in each Image in draftListCanvas
+
+    // 8.14.26 gray out list images
+    void grayOutList()
+    {
+        if (collectedThisTrial.Count > 0) { 
+        if (collectedThisTrial.Contains("Eggs")) { Image8.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Crackers")) { Image8.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Apple")) { Image1.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Cherry")) { Image1.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Berry")) { Image2.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Banana")) { Image2.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Corn")) { Image3.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Carrot")) { Image3.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Peas")) { Image4.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Pumpkin")) { Image4.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Icecream")) { Image5.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Cake")) { Image5.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Lollipop")) { Image6.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Candy")) { Image6.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Cereal")) { Image7.color = new Color32(169, 169, 169, 255); }
+        if (collectedThisTrial.Contains("Pretzel")) { Image7.color = new Color32(169, 169, 169, 255); }
+    }
+    } 
+
+    void resetList()
+    {
+        Image1.color = new Color32(255, 255, 255, 255);
+        Image2.color = new Color32(255, 255, 255, 255);
+        Image3.color = new Color32(255, 255, 255, 255);
+        Image4.color = new Color32(255, 255, 255, 255);
+        Image5.color = new Color32(255, 255, 255, 255);
+        Image6.color = new Color32(255, 255, 255, 255);
+        Image7.color = new Color32(255, 255, 255, 255);
+        Image8.color = new Color32(255, 255, 255, 255);
+    }
 
     // 5.22 edit: reset item location function
     void RestockShelves()
