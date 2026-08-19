@@ -81,6 +81,19 @@ public class calculatePerformance : MonoBehaviour
     public Image Image7;
     public Image Image8;
 
+    // 8.18.26 star logic
+    public Image star2;
+    public Image star3;
+    public Image star4;
+    public Image star5;
+    public Image star6;
+    public Image star7;
+    public Image star8;
+    public Image star9;
+
+    public Sprite starSprite;
+    public Sprite transparentSprite;
+
     public Sprite appleSprite;
     public Sprite cherrySprite;
     public Sprite berrySprite;
@@ -285,6 +298,7 @@ public class calculatePerformance : MonoBehaviour
                 UpdateListDisplay();
                 // 6.10.26 2AFC logic
                 selectableObjects.Remove(cleanName); //and it has to remove its pair
+                addStar();
 
 
             }
@@ -570,6 +584,9 @@ public class calculatePerformance : MonoBehaviour
         // make images white
         resetList();
 
+        // 8.18.26 star logic
+        removeStar();
+
         Debug.Log("Starting trial " + trialNumber);
     }
 
@@ -780,6 +797,24 @@ public class calculatePerformance : MonoBehaviour
         pairG[UnityEngine.Random.Range(0, pairG.Length)].name,
         pairH[UnityEngine.Random.Range(0, pairH.Length)].name
     };
+    }
+
+    // 8.18.26 star logic
+    void addStar()
+    {
+        if (collectedThisTrial.Count == 1) { star2.sprite = starSprite; star3.sprite = transparentSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 2) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 3) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 4) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 5) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 6) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 7) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = starSprite; star9.sprite = transparentSprite; }
+        if (collectedThisTrial.Count == 8) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = starSprite; star9.sprite = starSprite; }
+    }
+
+    void removeStar()
+    {
+        if (collectedThisTrial.Count == 0) { star2.sprite = transparentSprite; star3.sprite = transparentSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
     }
 
     void OnApplicationQuit()
