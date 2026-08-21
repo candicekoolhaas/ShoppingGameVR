@@ -23,6 +23,8 @@ public class calculatePerformance : MonoBehaviour
     // Initializing some more variables here
     private List<string> pickedThisTrial;
     private List<string> collectedThisTrial;
+    private int incorrectPicks = 0;
+    private int correctPicks = 0;
     private int trialNumber;
     public GameObject newTrialUI;
     public GameObject endExpUI;
@@ -82,6 +84,7 @@ public class calculatePerformance : MonoBehaviour
     public Image Image8;
 
     // 8.18.26 star logic
+    public Image star1;
     public Image star2;
     public Image star3;
     public Image star4;
@@ -159,6 +162,9 @@ public class calculatePerformance : MonoBehaviour
         // Begin with trial 1
         trialNumber = 1;
 
+        // start with 1 star
+        star1.sprite = starSprite;
+
         // 6.10.26 2AFC logic
         selectableObjects = new List<string>();
 
@@ -223,6 +229,9 @@ public class calculatePerformance : MonoBehaviour
 
         makeGray();
         makeWhite();
+
+        // 8.21.26 keep stars from being negative
+        noNegativeStars();
 
         // 8.14.26 gray out list
         grayOutList();
@@ -294,6 +303,7 @@ public class calculatePerformance : MonoBehaviour
 
                 // Add to collected set
                 collectedThisTrial.Add(cleanName);
+                correctPicks++;
                 // update list so that it strikes-through
                 UpdateListDisplay();
                 // 6.10.26 2AFC logic
@@ -311,6 +321,8 @@ public class calculatePerformance : MonoBehaviour
                 // 6.10.26 2AFC logic
                 pickedThisTrial.Add(cleanName);
                 selectableObjects.Remove(cleanName); //and it has to remove its pair
+                // 8.20.26 working!
+                addIncorrect();
             }
 
             // else (if selectableObjects does NOT contain cleanName) then record the item grabbed as below, but otherwise do not do anything
@@ -561,10 +573,15 @@ public class calculatePerformance : MonoBehaviour
         // Reset collected items
         collectedThisTrial.Clear();
         pickedThisTrial.Clear();
+        incorrectPicks = 0;
+        correctPicks = 0;
 
         UpdateListDisplay();
         // 5.22 edit: call function to reset item locations
         RestockShelves();
+
+        // start with 1 star
+        star1.sprite = starSprite;
 
         // Hide trial-complete UI
         if (newTrialUI != null)
@@ -585,7 +602,7 @@ public class calculatePerformance : MonoBehaviour
         resetList();
 
         // 8.18.26 star logic
-        removeStar();
+        restartStar();
 
         Debug.Log("Starting trial " + trialNumber);
     }
@@ -802,19 +819,34 @@ public class calculatePerformance : MonoBehaviour
     // 8.18.26 star logic
     void addStar()
     {
-        if (collectedThisTrial.Count == 1) { star2.sprite = starSprite; star3.sprite = transparentSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 2) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 3) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 4) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 5) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 6) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 7) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = starSprite; star9.sprite = transparentSprite; }
-        if (collectedThisTrial.Count == 8) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = starSprite; star9.sprite = starSprite; }
+        if (correctPicks - incorrectPicks == 1) { star2.sprite = starSprite; star3.sprite = transparentSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 2) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 3) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 4) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 5) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 6) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 7) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = starSprite; star9.sprite = transparentSprite; }
+        if (correctPicks - incorrectPicks == 8) { star2.sprite = starSprite; star3.sprite = starSprite; star4.sprite = starSprite; star5.sprite = starSprite; star6.sprite = starSprite; star7.sprite = starSprite; star8.sprite = starSprite; star9.sprite = starSprite; }
+        //if (star2.sprite == transparentSprite) { star2.sprite = starSprite; } else if (star3.sprite == transparentSprite) { star3.sprite = starSprite; } else if (star4.sprite == transparentSprite) { star4.sprite = starSprite; } else if (star5.sprite == transparentSprite) { star5.sprite = starSprite; } else if (star6.sprite == transparentSprite) { star6.sprite = starSprite; } else if (star7.sprite == transparentSprite) { star7.sprite = starSprite; } else if (star8.sprite == transparentSprite) { star8.sprite = starSprite; } else if (star9.sprite == transparentSprite) { star9.sprite = starSprite; }
+
     }
 
-    void removeStar()
+    void restartStar()
     {
         if (collectedThisTrial.Count == 0) { star2.sprite = transparentSprite; star3.sprite = transparentSprite; star4.sprite = transparentSprite; star5.sprite = transparentSprite; star6.sprite = transparentSprite; star7.sprite = transparentSprite; star8.sprite = transparentSprite; star9.sprite = transparentSprite; }
+    }
+
+
+    void addIncorrect()
+    {
+        incorrectPicks++;
+        if (star9.sprite == starSprite) { star9.sprite = transparentSprite; } else if (star8.sprite == starSprite) { star8.sprite = transparentSprite; } else if (star7.sprite == starSprite) { star7.sprite = transparentSprite; } else if (star6.sprite == starSprite) { star6.sprite = transparentSprite; } else if (star5.sprite == starSprite) { star5.sprite = transparentSprite; } else if (star4.sprite == starSprite) { star4.sprite = transparentSprite; } else if (star3.sprite == starSprite) { star3.sprite = transparentSprite; } else if (star2.sprite == starSprite) { star2.sprite = transparentSprite; } else if (star1.sprite == starSprite) { star1.sprite = transparentSprite; }
+    }
+
+    // below should not let correct - incorrect get below zero 
+    void noNegativeStars()
+    {
+        if (correctPicks - incorrectPicks < 0) { correctPicks = incorrectPicks; }
     }
 
     void OnApplicationQuit()

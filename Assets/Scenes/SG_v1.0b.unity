@@ -3664,6 +3664,7 @@ MonoBehaviour:
   Image6: {fileID: 794613414}
   Image7: {fileID: 1686021522}
   Image8: {fileID: 131760516}
+  star1: {fileID: 260657571}
   star2: {fileID: 955595541}
   star3: {fileID: 777362031}
   star4: {fileID: 1461243788}
